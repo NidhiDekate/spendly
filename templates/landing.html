@@ -20,7 +20,7 @@
         </p>
         <div class="lh-actions">
             <a href="{{ url_for('register') }}" class="lh-btn">Create free account</a>
-            <button type="button" class="lh-btn">See how it works</button>
+            <button type="button" class="lh-btn" id="see-how-it-works">See how it works</button>
         </div>
 
         <div class="lh-dashboard">
@@ -88,4 +88,55 @@
     </div>
 </section>
 
+<div class="video-modal" id="video-modal" aria-hidden="true">
+    <div class="video-modal-dialog" role="dialog" aria-modal="true" aria-label="How Spendly works">
+        <button type="button" class="video-modal-close" id="video-modal-close" aria-label="Close video">&times;</button>
+        <div class="video-modal-frame">
+            <iframe id="video-modal-iframe"
+                    data-src="https://www.youtube.com/embed/dQw4w9WgXcQ"
+                    title="How Spendly works"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen></iframe>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+    (function () {
+        var openBtn = document.getElementById('see-how-it-works');
+        var modal = document.getElementById('video-modal');
+        var closeBtn = document.getElementById('video-modal-close');
+        var iframe = document.getElementById('video-modal-iframe');
+
+        function openModal() {
+            // Set src on open so the video only loads when the modal is shown.
+            iframe.src = iframe.getAttribute('data-src');
+            modal.classList.add('is-open');
+            modal.setAttribute('aria-hidden', 'false');
+            closeBtn.focus();
+        }
+
+        function closeModal() {
+            modal.classList.remove('is-open');
+            modal.setAttribute('aria-hidden', 'true');
+            // Clearing src unloads the player, so the video stops completely.
+            iframe.src = '';
+            openBtn.focus();
+        }
+
+        openBtn.addEventListener('click', openModal);
+        closeBtn.addEventListener('click', closeModal);
+
+        modal.addEventListener('click', function (e) {
+            if (e.target === modal) closeModal();
+        });
+
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && modal.classList.contains('is-open')) closeModal();
+        });
+    })();
+</script>
 {% endblock %}
